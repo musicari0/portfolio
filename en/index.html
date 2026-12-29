@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://musicari0.com/en">
 <meta name="description" content="Sonic identity for hotels, shopping malls, clinics and restaurants in Caracas. A space is remembered for how it feels.">
 <meta property="og:title" content="Federico Rodríguez Márquez, identidad sonora para espacios">
-<meta property="og:description" content="Ron Santa Teresa, San Pietro, 5 Continentes, Gran Turismo, SW//TCH Gym, Koga Sounds y P.A.N.">
+<meta property="og:description" content="Ron Santa Teresa, San Pietro, Club 25, 5 Continentes, Gran Turismo, SW//TCH Gym, Koga Sounds y P.A.N.">
 <meta property="og:type" content="website">
 <!-- Reemplazar por la URL absoluta de la imagen al publicar -->
 <meta property="og:image" content="og.png">
@@ -23,7 +23,7 @@
   :root {
     --white: #FFFFFF; --black: #111111; --grey: #5C5C5C; --line: #D9D9D9;
     --cobalt: #1F3FC4; --orange: #E8551C;
-    --amber: #D99020; --bottle: #0F3B2D; --gold: #CDA55A; --midnight: #152340; --bone: #F2EBDD; --bone-dim: #CFC6B4; --brass: #D7A24A; --night: #1B2F5B; --wine: #6B2438; --red: #C8321F; --teal: #0F6B63; --yellow: #F2C230; --cacao: #281104; --electric: #00F0FF; --lime: #D4F56A; --pink: #FF3D8B;
+    --amber: #D99020; --bottle: #0F3B2D; --gold: #CDA55A; --midnight: #152340; --bone: #F2EBDD; --bone-dim: #CFC6B4; --brass: #D7A24A; --night: #1B2F5B; --wine: #6B2438; --red: #C8321F; --teal: #0F6B63; --yellow: #F2C230; --cacao: #281104; --cognac: #964E23; --cream: #F7F3E3; --sky: #9EC6DF; --electric: #00F0FF; --lime: #D4F56A; --pink: #FF3D8B;
     --f: "Archivo", "Arial Narrow", Helvetica, sans-serif;
     --pad: clamp(20px, 4vw, 56px);
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -77,7 +77,7 @@
   }
   .cover-hero h1 { font-size: clamp(56px, 11.6vw, 176px); max-width: 100%; align-self: end; }
   .cover-hero h1 span { display: block; }
-  .cover-hero h1 .l2 { color: var(--black); }
+  .cover-hero h1 .l2 { color: var(--yellow); }
   .cover-hero h1 .l3 { font-size: min(0.79em, 8.9vw); white-space: nowrap; margin-top: 0.16em; }
   .cover-hero h1 .l4 { font-size: 1.08em; margin-top: 0.06em; }
   .hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 40px; align-items: end; border-top: 3px solid var(--white); padding-top: 20px; }
@@ -92,6 +92,47 @@
   .js.ready .cover-hero h1 .l2 { transition-delay: .09s; }
   .js.ready .cover-hero h1 .l3 { transition-delay: .18s; }
   .js.ready .cover-hero h1 .l4 { transition-delay: .27s; }
+
+  /* ---------- Portada en vivo ---------- */
+  /* El titular llena siempre el mismo rectángulo; la hora cambia cómo lo llena. Sin JS o con movimiento reducido queda la carátula fija de arriba. */
+  .nav-rail { position: absolute; inset: 0 0 auto 0; z-index: 30; }
+  .flood, .hero-day { display: none; }
+  .hero-live .nav-rail { height: 190svh; pointer-events: none; }
+  .hero-live .nav-rail nav { position: sticky; inset: 0 auto auto auto; pointer-events: auto; }
+  .hero-live .cover-stage { height: 190svh; }
+  .hero-live .cover-hero, .hero-live .nav-rail { --hi: var(--white); --alt: var(--yellow); }
+  .hero-live [data-m="1"] { --hi: var(--black); --alt: var(--cobalt); }
+  .hero-live [data-m="2"] { --hi: var(--black); --alt: var(--white); }
+  .hero-live [data-m="3"] { --hi: var(--bone); --alt: var(--orange); }
+  .hero-live .nav-rail nav, .hero-live .cover-hero { color: var(--hi); transition: color .25s var(--ease); }
+  .hero-live .cover-hero { position: sticky; top: 0; height: 100svh; min-height: 0; gap: clamp(46px, 7svh, 64px); padding-top: calc(84px + env(safe-area-inset-top, 0px)); }
+  .hero-live .cover-hero > * { position: relative; z-index: 1; }
+  .hero-live .cover-hero .flood { display: block; position: absolute; inset: 0; z-index: 0; clip-path: circle(0); }
+  .hero-live .cover-hero h1 { align-self: stretch; min-height: 0; font-size: 100px; opacity: 0; }
+  .hero-live .cover-hero h1.on { opacity: 1; contain: layout style; }
+  .hero-live .cover-hero h1.on > span { display: none; }
+  .hero-live .cover-hero h1 i { position: absolute; left: 0; top: 0; font-size: 160px; transform-origin: 0 0; line-height: 1; white-space: nowrap; letter-spacing: 0; font-kerning: none; font-style: normal; font-weight: 900; }
+  .hero-live .cover-hero h1 .alt { color: var(--alt); transition: color .25s var(--ease); }
+  /* El punto final es un disco */
+  .hero-live .cover-hero h1 .dot { border-radius: 50%; }
+  .dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; transform: rotate(var(--turn, 0deg));
+    background:
+      radial-gradient(circle closest-side, var(--black) 0 4.5%, var(--alt) 5.5% 36%, transparent 37%),
+      conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.3) 14%, transparent 21% 56%, rgba(255,255,255,.2) 63%, transparent 71%),
+      repeating-radial-gradient(circle closest-side, #0c0c0c 0 2.2%, #262626 2.6% 4.4%); }
+  .hero-live .hero-foot { position: relative; border-top-color: currentColor; transition: border-color .25s var(--ease); }
+  /* La línea del pie es el surco: la aguja la recorre con la hora encima */
+  .hero-live .hero-day { display: block; position: absolute; left: 0; right: 0; bottom: 100%; height: 0; font-weight: 300; font-stretch: 75%; font-variation-settings: "wdth" 75; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; line-height: 1; }
+  .hero-day .t { position: absolute; bottom: 17px; left: calc(var(--p, 0) * 100%); transform: translateX(calc(var(--p, 0) * -100%)); white-space: nowrap; }
+  .hero-day b { font-weight: 800; font-variant-numeric: tabular-nums; margin-right: .35em; }
+  .hero-day .n { position: absolute; left: calc(var(--p, 0) * (100% - 8px)); bottom: -9px; width: 8px; height: 21px; background: currentColor; }
+  @media (max-width: 640px) {
+    .hero-live .cover-hero { padding-top: calc(74px + env(safe-area-inset-top, 0px)); padding-bottom: 20px; gap: 46px; }
+    .hero-live .nav-rail, .hero-live .cover-stage { height: 210svh; }
+    .hero-live .hero-foot { gap: 18px; padding-top: 18px; }
+    .hero-live .hero-day { font-size: 16px; }
+  }
+  /* Portada en vivo: fin */
 
   /* ---------- Cabezales ---------- */
   .head { padding: clamp(72px, 12vh, 140px) var(--pad) clamp(28px, 4vh, 44px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
@@ -194,6 +235,13 @@
   a.sleeve--link:hover .cover, a.sleeve--link:focus-visible .cover { background: var(--lime); color: var(--cobalt); }
   a.sleeve--link:hover .cover-cta, a.sleeve--link:focus-visible .cover-cta { background: var(--cobalt); color: var(--lime); }
   a.sleeve--link:hover .cover-cta svg { transform: translateX(6px); }
+  /* Si la carátula abierta queda sola en su fila, la ocupa entera: funda a la izquierda, invitación a la derecha. */
+  @media (min-width: 901px) {
+    #clientes .record--open:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); align-items: center; }
+  }
+  .quote { max-width: 34ch; margin-top: 14px; }
+  .quote p { font-weight: 700; font-size: 20px; line-height: 1.3; font-stretch: 87.5%; font-variation-settings: "wdth" 88; text-wrap: balance; }
+  .quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: var(--grey); }
   .cover-cta { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 80; text-transform: uppercase; font-size: clamp(11px, 5.6cqi, 17px); letter-spacing: 0.02em; margin-top: 18px; }
   .cover-cta svg { width: 18px; height: 18px; transition: transform .45s var(--ease); }
   .record--open .disc { --c: var(--orange); --label: var(--lime); --label-ink: var(--black); }
@@ -293,7 +341,7 @@
   }
   @media (max-width: 900px) and (min-width: 701px) { #sectores .cover { width: 70%; padding: 4.9%; } #sectores .disc { left: 34%; width: 63%; } }
   @media (max-width: 640px) { #sectores .cover { padding: 4.5%; } }
-  /* FRM 08 nombra cuatro sectores: en teléfono necesita el margen real para que quepa el botón */
+  /* FRM 09 nombra cuatro sectores: en teléfono necesita el margen real para que quepa el botón */
   @media (max-width: 640px) { .record--open .cover { padding: 4.5%; } .record--open .top { line-height: 1.15; } .record--open .cover-cta { margin-top: 8px; line-height: 1.2; } }
   /* Cursor: un vinilo que gira. Solo con mouse; en táctil no existe. */
   @media (hover: hover) and (pointer: fine) {
@@ -327,7 +375,7 @@
   .record.dropped.lift .disc, .record.dropped:hover .disc, .record.dropped:focus-within .disc { transform: translateX(7%); }
   @media (prefers-reduced-motion: reduce) { .record.dropped .disc { transform: none; } }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js'); if (window.CSS && CSS.supports('height', '1svh') && document.fonts && 'IntersectionObserver' in window && Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-live');</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -335,7 +383,7 @@
   <symbol id="out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
 </svg>
 
-<nav aria-label="Main">
+<div class="nav-rail"><nav aria-label="Main">
   <a class="name" href="#top">Federico Rodríguez Márquez</a>
   <ul>
     <li><a href="#clientes">Clients</a></li>
@@ -344,28 +392,32 @@
     <li><a href="#perfil">Who we are</a></li>
     <li><a href="https://wa.me/584129637780?text=Hi%20Fede%2C%20I%20saw%20the%20sensory%20proposal%20and%20I%27d%20like%20to%20talk%20about%20my%20space." target="_blank" rel="noopener">Write to us</a></li>
   </ul>
-</nav>
+</nav></div>
 
 <main>
-<header class="cover-hero" id="top">
-  <h1 class="x" aria-label="The sound of a place isn’t improvised: it’s designed.">
+<div class="cover-stage" id="top">
+<header class="cover-hero">
+  <span class="flood" aria-hidden="true"></span>
+  <h1 class="x" aria-label="The sound of a place isn’t improvised: it’s designed." data-words="The sound|of_a place|isn’t improvised:|it’s designed.">
     <span class="l1 cond">The sound of a place</span>
     <span class="l2 cond light">isn’t improvised:</span>
     <span class="l3 wide">it’s designed.</span>
   </h1>
   <div class="hero-foot">
+    <p class="hero-day" aria-hidden="true" data-moods="Calm morning|Upbeat midday|Easy afternoon|Bold night"><span class="t"><b>08:00</b><span class="m"></span></span><i class="n"></i></p>
     <p class="notes">We design the sound experience of <b>hotels, shopping malls, clinics and restaurants</b> in Caracas. Music by zone and by hour, volume set for each space, and a sound of your own that your guests, visitors, patients and diners connect with you.</p>
     <div class="catalog">
-      <p>Curating since 2019 <span>/</span> 300+ playlists <span>/</span> 7 brands</p>
+      <p>Curating since 2019 <span>/</span> 300+ playlists <span>/</span> 8 brands</p>
       <a class="btn btn--white" href="https://wa.me/584129637780?text=Hi%20Fede%2C%20I%20saw%20your%20portfolio.%20I%20want%20a%20sensory%20proposal%20for%20my%20space." target="_blank" rel="noopener">Tell us about your space<svg aria-hidden="true"><use href="#ar"/></svg></a>
     </div>
   </div>
 </header>
+</div>
 
 <section id="clientes" aria-labelledby="cl-t">
   <div class="head">
     <h2 id="cl-t" class="x cond">Now playing at</h2>
-    <p>Seven brands that already trust us with their sound. Each one is a record in the catalog.</p>
+    <p>Eight brands that already trust us with their sound. Each one is a record in the catalog.</p>
   </div>
 
   <div class="shelf">
@@ -458,10 +510,24 @@
       </div>
     </article>
 
+    <!-- Club 25: los colores del lugar. Nogal y coñac, luz crema y el celeste de su marca. -->
+    <article class="record" style="--c: var(--cognac); --ink: var(--cream); --label: var(--sky); --label-ink: var(--cacao)">
+      <div class="sleeve"><span class="disc" aria-hidden="true"><span class="vinyl" data-l="Club 25" style="--lag:-21s"></span></span>
+        <div class="cover"><div class="top"><span>FRM 08</span><span>La Castellana</span></div>
+          <h3 class="x"><span class="cond light">Club</span><span class="wide" style="font-size: 1.55em">25</span><span class="cond light" style="font-size: .74em; margin-top: .14em">Strength &amp; pilates</span></h3></div>
+      </div>
+      <div class="liner">
+        <p class="role">Sound curation</p>
+        <p class="notes"><b>Strength and pilates, each block with its own music.</b> New playlists every week.</p>
+        <blockquote class="quote"><p>“My pilates classes now have a coherent musical identity.”</p><cite>Vitto, Club 25</cite></blockquote>
+        <a href="https://instagram.com/club25caracas" target="_blank" rel="noopener">@club25caracas<svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </article>
+
     <article class="record record--open">
       <a class="sleeve sleeve--link" href="https://wa.me/584129637780?text=Hi%20Fede%2C%20I%20saw%20your%20portfolio.%20I%20want%20a%20sensory%20proposal%20for%20my%20space." target="_blank" rel="noopener" aria-label="Write to us on WhatsApp so your space becomes the next record">
-        <span class="disc" aria-hidden="true"><span class="vinyl" data-l="FRM 08" style="--lag:-23s"></span></span>
-        <div class="cover"><div class="top"><span>FRM 08</span><span>Hotel, mall, clinic or restaurant</span></div>
+        <span class="disc" aria-hidden="true"><span class="vinyl" data-l="FRM 09" style="--lag:-23s"></span></span>
+        <div class="cover"><div class="top"><span>FRM 09</span><span>Hotel, mall, clinic or restaurant</span></div>
           <h3 class="x" style="--size: 17cqi"><span class="cond light">Your</span><span class="wide">space</span></h3>
           <span class="cover-cta">Write to us on WhatsApp<svg aria-hidden="true"><use href="#ar"/></svg></span></div>
       </a>
@@ -671,6 +737,215 @@
   document.addEventListener('mouseleave', function () { vc.classList.remove('on'); });
   addEventListener('mousedown', function () { vc.classList.add('down'); });
   addEventListener('mouseup', function () { vc.classList.remove('down'); });
+})();
+</script>
+<script>
+// Portada en vivo: el titular llena siempre el mismo rectángulo y cada hora lo compone distinto.
+(function () {
+  var root = document.documentElement, stage = document.querySelector('.cover-stage'), hero = document.querySelector('.cover-hero');
+  if (!root.classList.contains('hero-live')) return;
+  var h1 = hero.querySelector('h1'), foot = hero.querySelector('.hero-foot'), rail = document.querySelector('.nav-rail'), flood = hero.querySelector('.flood');
+  var day = hero.querySelector('.hero-day'), clock = day.querySelector('b'), mood = day.querySelector('.m'), moods = day.dataset.moods.split('|');
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; }, mix = function (a, b, t) { return a + (b - a) * t; }, smooth = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, out = function (t) { return 1 - Math.pow(1 - t, 4); };
+  var quit = function () { root.classList.remove('hero-live'); h1.classList.remove('on'); [].forEach.call(h1.querySelectorAll('i'), function (n) { n.remove(); }); hero.style.backgroundColor = ''; };
+
+  // Un momento por color. manda: la frase que se lleva el tamaño (0 a 3) · peso: por frase
+  // ancho y grueso: cuánto se diferencia una letra de la siguiente · onda: cada cuántas letras · disco: tamaño del punto final
+  var DAY = [
+    { bg: '#1F3FC4', manda: -1, alto: [-.1, -.1, .05, .2], peso: [900, 900, 300, 900], ancho: .12, grueso: .05, onda: .8, disco: .2, vel: .05 },
+    { bg: '#F2C230', manda: 2, alto: [.15, .15, -.3, .15], peso: [620, 620, 560, 700], ancho: 1.05, grueso: 1, onda: 2.6, disco: .26, vel: .16 },
+    { bg: '#E8551C', manda: 1, alto: [.1, -.3, .2, .1], peso: [330, 330, 330, 420], ancho: .6, grueso: .22, onda: .8, disco: .36, vel: .05 },
+    { bg: '#152340', manda: 3, alto: [.3, .3, .3, -.5], peso: [900, 900, 900, 900], ancho: .25, grueso: 0, onda: 1.2, disco: .69, vel: .09 }
+  ];
+  var WD = [62, 75, 87.5, 100, 112.5, 125], WG = [300, 400, 500, 600, 700, 800, 900];
+  var glyph = {}, EM = 160, MOST = 5, CAP = .69, BASE = .83, cells = [], units = [], plan = [], W = 0, H = 0, gap = 0, wide = 0, lift = 0, cuts = [];
+
+  // El titular en piezas que nunca se parten ("de un" viaja junto). Cada letra es un elemento propio.
+  h1.dataset.words.split('|').forEach(function (f, n) { f.toLocaleUpperCase('es').split(' ').forEach(function (w) {
+    var un = { f: n, up: /[ÑÁÉÍÓÚ]/.test(w), cells: [] };
+    w.split('').forEach(function (ch) {
+      var c = { k: ch === '_' ? 1 : ch === '.' ? 2 : 0, ch: ch, f: n, at: {}, from: null, i: cells.length, px: 0, py: 0 };
+      c.n1 = Math.sin(c.i * 12.9898); c.n2 = Math.sin(c.i * 78.233 + 2);
+      if (c.k !== 1) { c.el = document.createElement('i'); if (c.k) c.el.className = 'dot'; else c.el.textContent = ch; if (n === 2) c.el.className = 'alt'; }
+      un.cells.push(c); cells.push(c);
+    });
+    units.push(un);
+  }); });
+  var disc = cells[cells.length - 1];
+
+  function measure() {
+    var chars = {}, box = document.createElement('div'), list = [], c = document.createElement('canvas').getContext('2d');
+    cells.forEach(function (c) { if (!c.k) chars[c.ch] = 1; });
+    box.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;font:900 200px/1 Archivo;letter-spacing:0;font-kerning:none;white-space:nowrap;width:0;height:0;overflow:hidden';
+    Object.keys(chars).forEach(function (ch) { WD.forEach(function (d) { WG.forEach(function (g) {
+      var s = document.createElement('span'); s.textContent = ch; s.style.cssText = 'display:inline-block;font-variation-settings:"wdth" ' + d + ',"wght" ' + g; box.appendChild(s); list.push([ch, s]);
+    }); }); });
+    var line = document.createElement('div'), mark = document.createElement('span'); line.textContent = 'H'; mark.style.cssText = 'display:inline-block;width:1px;height:0'; line.appendChild(mark); box.insertBefore(line, box.firstChild);
+    document.body.appendChild(box);
+    list.forEach(function (l) { (glyph[l[0]] = glyph[l[0]] || { w: [] }).w.push(l[1].getBoundingClientRect().width / 200); });
+    BASE = (mark.getBoundingClientRect().bottom - line.getBoundingClientRect().top) / 200;
+    box.remove();
+    c.font = '900 200px Archivo';
+    CAP = c.measureText('H').actualBoundingBoxAscent / 200;
+    Object.keys(glyph).forEach(function (ch) { var m = c.measureText(ch); glyph[ch].l = -m.actualBoundingBoxLeft / 200; glyph[ch].r = (m.width - m.actualBoundingBoxRight) / 200; });
+  }
+  // Ancho real de una letra en cualquier punto de los dos ejes
+  function adv(ch, d, g) {
+    var x = d <= 62 ? 0 : d >= 125 ? 4.9999 : d < 75 ? (d - 62) / 13 : 1 + (d - 75) / 12.5, y = clamp((g - 300) / 100, 0, 5.9999), i = x | 0, j = y | 0, w = glyph[ch].w, k = i * 7 + j;
+    x -= i; y -= j;
+    return (w[k] * (1 - y) + w[k + 1] * y) * (1 - x) + (w[k + 7] * (1 - y) + w[k + 8] * y) * x;
+  }
+
+  // Coloca una diagramación (cut: después de qué piezas se corta el renglón) sumando b al ancho de todas las letras. Devuelve el alto total.
+  function set(cut, b) {
+    var h = 0, from = 0, i, row = 0;
+    for (i = 0; i < units.length; i++) if (i === units.length - 1 || cut >> i & 1) {
+      var sum = 0, up = false, list = [], j, v;
+      for (j = from; j <= i; j++) {
+        up = up || units[j].up;
+        units[j].cells.forEach(function (c, n) {
+          var a = c.at; v = clamp(c.b + b, 0, 1); a.d = 62 + 63 * v; a.x = sum + (j > from && !n ? .1 + .13 * v : 0);
+          a.w = c.k === 1 ? .1 + .13 * v : c.k === 2 ? c.D : adv(c.ch, a.d, c.g);
+          if (c.k === 2) a.x += .05;
+          if (!list.length && glyph[c.ch]) a.x -= glyph[c.ch].l * (.55 + .5 * v);
+          sum = a.x + a.w; list.push(a);
+        });
+      }
+      var end = units[i].cells[units[i].cells.length - 1]; if (glyph[end.ch]) sum -= glyph[end.ch].r * (.55 + .5 * v);
+      var s = W / sum; h += (row ? gap + (up ? .18 * s : 0) : 0) + CAP * s;
+      list.forEach(function (a) { a.s = s; a.y = h; a.row = row; });
+      row++; from = i + 1;
+    }
+    return h;
+  }
+  // Busca el ancho común que hace que el titular mida exactamente W × H
+  function solve(cut, n) {
+    var lo = -1.6, hi = 1.6, m; while (n--) { m = (lo + hi) / 2; if (set(cut, m) > H) lo = m; else hi = m; }
+    wide = hi; var h = set(cut, hi), rows = disc.at.row, extra = Math.max(0, H - h) / Math.max(1, rows);
+    if (extra) cells.forEach(function (c) { c.at.y += extra * c.at.row; });
+    return h;
+  }
+  // ¿Cada renglón lleva frases completas o un pedazo de una sola? Nunca el final de una con el comienzo de otra.
+  function clean(cut) {
+    for (var i = 0, from = 0; i < units.length; i++) if (i === units.length - 1 || cut >> i & 1) {
+      var a = units[from].f, b = units[i].f;
+      if (a !== b && ((from && units[from - 1].f === a) || (units[i + 1] && units[i + 1].f === b))) return false;
+      from = i + 1;
+    }
+    return true;
+  }
+  // Prueba todas las maneras de cortar el titular y elige, para cada hora, la que mejor le queda a esta pantalla
+  function choose() {
+    var least = Math.max(22, W * .05), next = [];
+    // Primero la noche, que es el final; después las demás, sin repetir la de al lado
+    [3, 0, 2, 1].forEach(function (k) {
+      var d = DAY[k], best = -1, score = -1e9;
+      cells.forEach(function (c) { c.b = .5 + d.alto[c.f]; c.g = d.peso[c.f]; c.D = d.disco; });
+      cuts.forEach(function (cut) {
+        if (cut === next[k - 1] || cut === next[k + 1] || Math.abs(solve(cut, 9) - H) > 6) return;
+        var min = 1e9, max = 0, big = 1e9, split = 0, joined = 0;
+        units.forEach(function (u, i) {
+          var s = u.cells[0].at.s, n = units[i + 1]; min = Math.min(min, s); max = Math.max(max, s); if (u.f === d.manda) big = Math.min(big, s);
+          if (n && cut >> i & 1) { if (n.f === u.f) split++; } else if (n && n.f === 3 && u.f === 2) joined = 1;
+        });
+        if (min < least || max / min > 4.2) return;
+        var pts = (d.manda < 0 ? -wide - joined : big / W * 10) - split * .3 - Math.max(0, max / min - 3);
+        if (pts > score) { score = pts; best = cut; }
+      });
+      next[k] = best;
+    });
+    if (next[2] < 0) next[2] = next[3]; if (next[1] < 0) next[1] = next[0];
+    return next;
+  }
+  function fit() {
+    W = h1.clientWidth; var room = h1.clientHeight; gap = clamp(W * .013, 6, 20);
+    if (room < 90 || foot.scrollHeight > foot.clientHeight + 24) return false;
+    if (!cuts.length) for (var c = 0; c < 1 << units.length - 1; c++) if (clean(c)) cuts.push(c);
+    // Si la pantalla es muy alta para el titular, el rectángulo se achica y se apoya abajo
+    for (H = room; H > room * .55; H -= room * .06) { plan = choose(); if (Math.min.apply(null, plan) >= 0) { lift = room - H; return true; } }
+    return false;
+  }
+
+  var ps = -1, now = -1, tick = -1, phase = 0, turn = 0, last = 0, raf = 0, born = 0, dirty = true, bgNow = DAY[0].bg;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches, mx = 0, my = 0, lens = 0, over = false, fly = 1;
+
+  function moment(m) {
+    var first = now < 0, d = disc.el.getBoundingClientRect(), b = hero.getBoundingClientRect(); now = m;
+    hero.dataset.m = rail.dataset.m = m; mood.textContent = moods[m];
+    hero.style.backgroundColor = bgNow; bgNow = DAY[m].bg; flood.style.backgroundColor = bgNow;
+    if (first) { hero.style.backgroundColor = bgNow; return; }
+    cells.forEach(function (c) { c.from = c.now; }); fly = 0;
+    var x = d.left + d.width / 2 - b.left, y = d.top + d.height / 2 - b.top, r = Math.hypot(Math.max(x, b.width - x), Math.max(y, b.height - y));
+    flood.animate([{ clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 420, easing: 'cubic-bezier(.3,.1,.2,1)' })
+      .onfinish = function () { hero.style.backgroundColor = bgNow; };
+  }
+  function draw(p, q) {
+    var u = clamp(p / .96, 0, 1) * 4, k = Math.min(3, Math.floor(u)); if (k !== now) moment(k);
+    var a = clamp(Math.floor(u - .5), 0, 3), b = Math.min(3, a + 1), t = u < .5 ? 0 : smooth((u - .5 - a - .1) / .8), A = DAY[a], B = DAY[b];
+    var S = function (k) { return mix(A[k], B[k], t); }, an = S('ancho'), gr = S('grueso'), on = S('onda'), D = S('disco');
+    cells.forEach(function (c) {
+      var e = .5 * Math.sin(6.2832 * (on * c.i / 14 - u * .55 - phase)), g = 0;
+      if (lens > .01) { var dx = (c.px - mx) / (W * .1), dy = (c.py - my) / (H * .24); g = lens * Math.exp(-dx * dx - dy * dy); }
+      c.b = .5 + mix(A.alto[c.f], B.alto[c.f], t) + an * e + q * c.n1 * .9 + g * .6;
+      c.g = clamp(mix(A.peso[c.f], B.peso[c.f], t) + gr * e * 600 + q * c.n2 * 420 + g * 320, 300, 900);
+      c.D = D;
+    });
+    // Al cambiar la hora las palabras saltan de renglón, una detrás de otra, desde donde estaban
+    solve(plan[Math.max(0, now)], 13); var late = [];
+    units.forEach(function (un, n) {
+      var f = fly < 1 ? out(clamp(fly * 1.5 - .5 * n / (units.length - 1), 0, 1)) : 1;
+      un.cells.forEach(function (c) {
+        if (!c.el) return;
+        var a = c.at, s = a.s, x = a.x * s, y = a.y + lift, w = a.w * s, d = a.d;
+        if (f < 1 && c.from) { s = mix(c.from.s, s, f); x = mix(c.from.x, x, f); y = mix(c.from.y, y, f); w = mix(c.from.w, w, f); d = mix(c.from.d, d, f); }
+        c.now = { s: s, x: x, y: y, w: w, d: d }; c.px = x + w / 2; c.py = y - CAP * s / 2;
+        if (c.k) { w = c.D * s; c.el.style.width = c.el.style.height = w.toFixed(1) + 'px'; c.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - w).toFixed(1) + 'px)'; return; }
+        // Cada combinación de ancho y peso es una fuente nueva para el navegador: se usan pasos gruesos
+        c.qd = clamp(Math.round(d / 3) * 3, 62, 125); c.qg = Math.round(c.g / 40) * 40; if (c.qd !== c.vd || c.qg !== c.vg) late.push(c);
+      });
+    });
+    // y por cuadro cambian solo las letras más atrasadas; mientras tanto la escala les da el ancho exacto.
+    if (late.length > MOST) { late.forEach(function (c) { c.e = Math.abs(c.qd - c.vd) / 63 + Math.abs(c.qg - c.vg) / 600; }); if (h1.classList.contains('on')) late.sort(function (a, b) { return b.e - a.e; }).length = MOST; dirty = true; }
+    late.forEach(function (c) { c.vd = c.qd; c.vg = c.qg; c.el.style.fontVariationSettings = '"wdth" ' + c.vd + ',"wght" ' + c.vg; });
+    cells.forEach(function (c) {
+      if (c.k) return;
+      var n = c.now, k = n.s / EM;
+      c.el.style.transform = 'translate(' + n.x.toFixed(1) + 'px,' + (n.y - BASE * n.s).toFixed(1) + 'px) scale(' + (n.w / EM / adv(c.ch, c.vd, c.vg)).toFixed(4) + ',' + k.toFixed(4) + ')';
+    });
+    day.style.setProperty('--p', clamp(p / .96, 0, 1).toFixed(4));
+    k = Math.min(63, Math.floor(u * 16)); if (k !== tick) { tick = k; clock.textContent = ('0' + (8 + (k >> 2))).slice(-2) + ':' + ('0' + (k % 4) * 15).slice(-2); }
+  }
+  function loop(ms) {
+    raf = requestAnimationFrame(loop);
+    var dt = clamp(ms - last, 0, 50); last = ms;
+    var b = stage.getBoundingClientRect(), p = clamp(-b.top / Math.max(1, b.height - hero.offsetHeight), 0, 1);
+    var next = ps < 0 ? p : ps + (p - ps) * (1 - Math.exp(-dt / 45)); if (Math.abs(p - next) < .00005) next = p;
+    // Al cargar, las letras improvisan; en segundo y medio quedan diseñadas.
+    if (!born) born = ms; var q = Math.pow(1 - clamp((ms - born - 250) / 1500, 0, 1), 4), wasLens = lens;
+    lens += ((over ? 1 : 0) - lens) * (1 - Math.exp(-dt / 90)); if (lens < .002) lens = 0;
+    turn = (turn + dt * .1 + (ps < 0 ? 0 : (next - ps) * 1400)) % 360; disc.el.style.setProperty('--turn', turn.toFixed(1) + 'deg');
+    if (fine) { var u = Math.min(3, Math.floor(next * 4)); phase += dt / 1000 * DAY[u].vel; }
+    if (fly < 1) { fly = Math.min(1, fly + dt / 520); dirty = true; }
+    if (fine || dirty || q > 0 || next !== ps || lens !== wasLens) { dirty = fly < 1; ps = next; draw(ps, q); }
+  }
+  function resize() { fly = 1; if (!fit()) { cancelAnimationFrame(raf); io.disconnect(); quit(); return; } dirty = true; if (ps >= 0) draw(ps, 0); }
+
+  var io = new IntersectionObserver(function (es) {
+    cancelAnimationFrame(raf); if (es[es.length - 1].isIntersecting) { last = performance.now(); dirty = true; raf = requestAnimationFrame(loop); }
+  });
+  var slow = new Promise(function (ok, no) { setTimeout(no, 3000); });
+  Promise.race([Promise.all([document.fonts.load('900 100px Archivo', 'AÑ'), document.fonts.load('300 100px Archivo', 'AÑ')]), slow]).then(function (f) {
+    if (!f[0].length) throw 0;
+    measure(); if (!fit()) throw 0;
+    cells.forEach(function (c) { if (c.el) h1.appendChild(c.el); });
+    draw(0, 1); h1.classList.add('on'); io.observe(stage);
+    var to;
+    addEventListener('resize', function () { clearTimeout(to); to = setTimeout(function () { if (h1.clientWidth !== W || Math.abs(h1.clientHeight - H - lift) > 1) resize(); }, 60); });
+    if (fine) {
+      hero.addEventListener('pointermove', function (e) { var b = h1.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; over = my > -40 && my < h1.clientHeight + 20; }, { passive: true });
+      hero.addEventListener('pointerleave', function () { over = false; });
+    }
+  }).catch(quit);
 })();
 </script>
 <script>
